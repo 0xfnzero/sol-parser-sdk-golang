@@ -235,6 +235,15 @@ PumpFun create/create_v2 的共享主网样本、重放方法和验证边界见 
 
 <a id="文档导航"></a>
 
+## Pump block0 事件字段
+
+`PumpFunTradeEvent` 按官方尾部顺序解析 `creator_fee_unclaimed`、`quote_transfer_fee`、`block0_fee`（Go 使用对应 PascalCase 字段）。`PumpFunPostCompleteBuyEvent` 同样包含 `block0_fee`。旧事件缺省为零，截断的新费用尾部会被拒绝；合并日志和 CPI 事件时保留这些值，不重复加到 `fee`。
+
+这些值来自执行日志或 CPI 事件。Shred 只有输入指令，无法得知真实收取的费用，零值不能视为免税证明。解析热路径不调用 RPC。
+
+回归样本为主网交易 `2jzfS7AsV8Sjhiya3NFwD8wKDGnVpn4FdZCTk5LC5pxZfe5LYYQgEgqDyMaqWmYZgcgz9GP141Pw4pDQxvMr2g1R`，slot `475240893`；非零费用尾部是明确构造的单元测试样本，并非该主网交易的实收费。
+
+
 ## 文档导航
 
 - [发布与迁移](RELEASE_NOTES.md)

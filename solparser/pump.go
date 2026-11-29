@@ -171,8 +171,13 @@ func parseTradeFromData(data []byte, meta EventMetadata, isCreatedBuy bool) DexE
 		o += 8
 	}
 
+	if remaining := len(data) - o; remaining > 0 && remaining < 24 && remaining%8 != 0 {
+		return DexEvent{}
+	}
 	ev := &PumpFunTradeEvent{
 		CreatorFeeUnclaimed:    upgradeAccountU64(data, o),
+		QuoteTransferFee:       upgradeAccountU64(data, o+8),
+		Block0Fee:              upgradeAccountU64(data, o+16),
 		Metadata:               meta,
 		Mint:                   mint,
 		SolAmount:              solAmount,

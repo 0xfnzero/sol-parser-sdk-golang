@@ -245,6 +245,15 @@ User examples live in examples; automated regression tests are maintained separa
 
 <a id="documentation"></a>
 
+## Pump block0 event fields
+
+`PumpFunTradeEvent` decodes the official trailing fields in order: `creator_fee_unclaimed`, `quote_transfer_fee`, `block0_fee` (PascalCase fields in Go). `PumpFunPostCompleteBuyEvent` also exposes `block0_fee`. Older events default to zero; truncated fee tails are rejected. Log/CPI merging preserves these values without adding them to `fee` again.
+
+These values come from execution logs or CPI events. Shred input instructions cannot reveal actual charged fees; zero is not proof of exemption. The parsing hot path does not call RPC.
+
+The regression capture is mainnet transaction `2jzfS7AsV8Sjhiya3NFwD8wKDGnVpn4FdZCTk5LC5pxZfe5LYYQgEgqDyMaqWmYZgcgz9GP141Pw4pDQxvMr2g1R`, slot `475240893`. Nonzero fee tails in unit tests are explicitly synthetic, not charges observed in that transaction.
+
+
 ## Documentation
 
 - [Release and migration](RELEASE_NOTES.md)

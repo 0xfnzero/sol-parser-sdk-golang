@@ -21,6 +21,8 @@ type DexEventInterface interface {
 type ThirdProgram = RawInstructionPayload
 
 type PumpFunTradeEvent struct {
+	QuoteTransferFee                   uint64                `json:"quote_transfer_fee"`
+	Block0Fee                          uint64                `json:"block0_fee"`
 	ThirdProgram                       *ThirdProgram         `json:"third_program,omitempty"`
 	CreatorFeeUnclaimed                uint64                `json:"creator_fee_unclaimed"`
 	Metadata                           EventMetadata         `json:"metadata"`

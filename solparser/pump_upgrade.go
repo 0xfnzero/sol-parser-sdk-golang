@@ -3,6 +3,7 @@ package solparser
 import "encoding/binary"
 
 type PumpFunPostCompleteBuyEvent struct {
+	Block0Fee               uint64        `json:"block0_fee"`
 	Metadata                EventMetadata `json:"metadata"`
 	User                    string        `json:"user"`
 	Mint                    string        `json:"mint"`
@@ -88,7 +89,7 @@ func parsePumpUpgradeEvent(disc uint64, data []byte, meta EventMetadata, program
 		return DexEvent{}
 	}
 	if kind == EventTypePumpFunPostCompleteBuy {
-		if len(data) != 224 {
+		if len(data) != 224 && len(data) != 232 {
 			return DexEvent{}
 		}
 		key0, ok := readPubkey(data, 0)
@@ -107,7 +108,7 @@ func parsePumpUpgradeEvent(disc uint64, data []byte, meta EventMetadata, program
 		if !ok {
 			return DexEvent{}
 		}
-		return DexEvent{Type: kind, Data: &PumpFunPostCompleteBuyEvent{Metadata: meta, User: key0, Mint: key32, BondingCurve: key64, QuoteMint: key96, Timestamp: int64(binary.LittleEndian.Uint64(data[128:136])), BaseOut: binary.LittleEndian.Uint64(data[136:144]), QuoteIn: binary.LittleEndian.Uint64(data[144:152]), FeeBasisPoints: binary.LittleEndian.Uint64(data[152:160]), Fee: binary.LittleEndian.Uint64(data[160:168]), CreatorFeeBasisPoints: binary.LittleEndian.Uint64(data[168:176]), CreatorFee: binary.LittleEndian.Uint64(data[176:184]), BuybackFee: binary.LittleEndian.Uint64(data[184:192]), PoolBaseReservesBefore: binary.LittleEndian.Uint64(data[192:200]), PoolQuoteReservesBefore: binary.LittleEndian.Uint64(data[200:208]), PoolBaseReservesAfter: binary.LittleEndian.Uint64(data[208:216]), PoolQuoteReservesAfter: binary.LittleEndian.Uint64(data[216:224])}}
+		return DexEvent{Type: kind, Data: &PumpFunPostCompleteBuyEvent{Metadata: meta, User: key0, Mint: key32, BondingCurve: key64, QuoteMint: key96, Timestamp: int64(binary.LittleEndian.Uint64(data[128:136])), BaseOut: binary.LittleEndian.Uint64(data[136:144]), QuoteIn: binary.LittleEndian.Uint64(data[144:152]), FeeBasisPoints: binary.LittleEndian.Uint64(data[152:160]), Fee: binary.LittleEndian.Uint64(data[160:168]), CreatorFeeBasisPoints: binary.LittleEndian.Uint64(data[168:176]), CreatorFee: binary.LittleEndian.Uint64(data[176:184]), BuybackFee: binary.LittleEndian.Uint64(data[184:192]), PoolBaseReservesBefore: binary.LittleEndian.Uint64(data[192:200]), PoolQuoteReservesBefore: binary.LittleEndian.Uint64(data[200:208]), PoolBaseReservesAfter: binary.LittleEndian.Uint64(data[208:216]), PoolQuoteReservesAfter: binary.LittleEndian.Uint64(data[216:224]), Block0Fee: upgradeAccountU64(data, 224)}}
 	}
 	if kind == EventTypePumpFunSweepBondingCurveFee {
 		if len(data) != 145 {

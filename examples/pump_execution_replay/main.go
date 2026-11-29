@@ -115,7 +115,7 @@ func run() error {
 		}
 		fixture.Cases = append(fixture.Cases, replayCase{Raw: response.Result, WireRPC: wireResponse.Result})
 	} else {
-		for _, name := range []string{"pump_create_alt_20261026.json", "pump_multi_hop_20261025.json", "wrapped_pumpfun_reported.json"} {
+		for _, name := range []string{"pump_create_alt_20261026.json", "pump_multi_hop_20261025.json", "wrapped_pumpfun_reported.json", "pump_block0_replay.json"} {
 			b, err := os.ReadFile("solparser/testdata/" + name)
 			if err != nil {
 				return err
